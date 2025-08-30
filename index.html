@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carnet de vols - Confluence ULM</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js"></script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+  <header class="bg-white shadow p-4 flex items-center">
+    <img src="assets/logo.png" alt="Confluence ULM" class="h-12 mr-4">
+    <h1 class="text-2xl font-bold">Carnet de vols</h1>
+  </header>
+
+  <main class="p-4">
+    <nav class="mb-4 flex space-x-2">
+      <button class="tab-btn btn-primary" data-tab="list">Vols</button>
+      <button class="tab-btn btn-primary" data-tab="new">Nouveau vol</button>
+      <button class="tab-btn btn-primary" data-tab="close">Clôturer vol</button>
+    </nav>
+
+    <section id="tab-list" class="tab">
+      <div class="card p-4">
+        <div class="flex justify-end mb-3">
+          <button id="btn-export" class="btn btn-primary">Export CSV</button>
+        </div>
+        <div class="mb-2 flex space-x-2">
+          <input type="text" id="search-student" placeholder="Élève" class="border p-2 rounded w-1/3">
+          <input type="date" id="filter-from" class="border p-2 rounded">
+          <input type="date" id="filter-to" class="border p-2 rounded">
+        </div>
+        <ul id="flights-list" class="space-y-2"></ul>
+      </div>
+    </section>
+
+    <section id="tab-new" class="tab hidden">
+      <div class="card p-4 space-y-2">
+        <input type="date" id="new-date" class="border p-2 rounded w-full">
+        <input type="text" id="new-student" placeholder="Nom élève" class="border p-2 rounded w-full">
+        <textarea id="new-objectives" placeholder="Objectifs" class="border p-2 rounded w-full"></textarea>
+        <input type="number" id="new-hobbs-start" placeholder="Horamètre départ" class="border p-2 rounded w-full">
+        <button id="btn-save-new" class="btn btn-primary w-full">Enregistrer départ</button>
+      </div>
+    </section>
+
+    <section id="tab-close" class="tab hidden">
+      <div class="card p-4 space-y-2">
+        <select id="close-flight" class="border p-2 rounded w-full"></select>
+        <input type="number" id="close-hobbs-end" placeholder="Horamètre arrivée" class="border p-2 rounded w-full">
+        <textarea id="close-exercises" placeholder="Exercices réalisés" class="border p-2 rounded w-full"></textarea>
+        <button id="btn-save-close" class="btn btn-primary w-full">Clôturer vol</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
